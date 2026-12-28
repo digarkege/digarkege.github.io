@@ -1,0 +1,116 @@
+---
+layout: default
+---
+
+<header class="hero zemin-leylak">
+  {% include nav.html %}
+  <div class="wrap hero-izgara">
+    <div class="hero-yazi">
+      <p class="giris">Merhaba, biz</p>
+      <h1 class="marka">DIG-ARK</h1>
+      <p class="acik-ad">Dijital Arkeoloji Çalışma Grubu<br>Ege Üniversitesi</p>
+    </div>
+    <div class="gorsel hero-gorsel">
+      <!-- Ağ çizgisi malanın alt ucundan çıkar, sağ kenardan ayrılır. -->
+      <svg class="cizgi" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="65.7,80.9 88,101 900,84"></polyline></svg>
+      <span class="dugum" aria-hidden="true" style="--x: 88%; --y: 101%"></span>
+      <img src="{{ '/assets/mala.webp' | relative_url }}" alt="DIG-ARK malası" width="1000" height="1039">
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="bolum zemin-lacivert" id="kurulus" aria-labelledby="kurulus-baslik">
+  <div class="wrap iki-sutun alta-yasli">
+    <div>
+      <h2 class="ust-yazi" id="kurulus-baslik">Kurulduk</h2>
+      <p class="rakam"><time datetime="2026-12-09">09.12<br>2026</time></p>
+    </div>
+    <div class="yigin">
+      <p class="one-cikan">Ege Üniversitesi’nde yeni bir dijital arkeoloji çalışma grubuyuz.</p>
+      <p class="govde ikincil">Arkeolojide dijitalleşmenin nasıl olacağı üzerine düşünüyoruz.</p>
+    </div>
+  </div>
+  <div class="ag" aria-hidden="true" style="--x: 50%; --y: 15%"><svg class="cizgi" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="0,60 50,15 100,45"></polyline></svg><span class="dugum"></span></div>
+</section>
+
+<section class="bolum zemin-buz" id="dijital-arkeoloji" aria-labelledby="dijital-baslik">
+  <div class="wrap iki-sutun">
+    <div class="yigin">
+      <h2 class="baslik" id="dijital-baslik">Dijital arkeoloji</h2>
+      <p class="govde">3B modelleme, coğrafi bilgi sistemleri (CBS) ve veri tabanları uzun süredir kullanılıyor.</p>
+    </div>
+    <div class="kutu">
+      <h3 class="kutu-basligi">Yapay zekâ</h3>
+      <ul class="kutu-liste">
+        <li>
+          <svg aria-hidden="true" viewBox="0 0 84 84"><path d="M6 24V6H24M60 6H78V24M78 60V78H60M24 78H6V60"></path><path d="M42 20 62 34 54 60 30 60 22 34Z"></path></svg>
+          Fotoğraftan buluntu sınıflandırmak
+        </li>
+        <li>
+          <svg aria-hidden="true" viewBox="0 0 84 84"><rect x="6" y="6" width="72" height="72"></rect><path d="M30 6V78M54 6V78M6 30H78M6 54H78" stroke-width="2"></path><rect x="30" y="30" width="24" height="24" fill="currentColor"></rect></svg>
+          Uydu görüntüsünde yerleşim aramak
+        </li>
+        <li>
+          <svg aria-hidden="true" viewBox="0 0 84 84"><path d="M14 6H52L70 24V78H14Z"></path><path d="M26 36H58M26 50H58M26 64H44"></path></svg>
+          Kazı raporlarından bilgi çıkarmak
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="ag" aria-hidden="true" style="--x: 25%; --y: 85%"><svg class="cizgi" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="0,45 25,85 100,60"></polyline></svg><span class="dugum"></span></div>
+</section>
+
+<section class="bolum zemin-lacivert" id="biz-kimiz" aria-labelledby="biz-baslik">
+  <div class="wrap iki-sutun ortali">
+    <div class="yigin">
+      <h2 class="manset" id="biz-baslik">Biz kimiz?</h2>
+      <p class="one-cikan ikincil">Ege Üniversitesi’nden öğrenciler ve araştırmacılarız.</p>
+    </div>
+    <div class="daire-agi">
+      <svg aria-hidden="true" viewBox="0 0 810 675"><path d="M155 155H655V520H155ZM155 155 655 520M655 155 155 520"></path></svg>
+      <ul>
+        <li>Lisans</li>
+        <li>Yüksek<br>lisans</li>
+        <li>Doktora</li>
+        <li>Doktora<br>sonrası</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ag" aria-hidden="true" style="--x: 55%; --y: 88%"><svg class="cizgi" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="0,60 55,88 100,50"></polyline></svg><span class="dugum"></span></div>
+</section>
+
+{% if site.posts.size > 0 %}
+<section class="bolum zemin-beyaz" id="duyurular" aria-labelledby="duyurular-baslik">
+  <div class="wrap">
+    <h2 class="manset" id="duyurular-baslik">Duyurular</h2>
+    <ul class="duyuru-liste">
+      {% for post in site.posts limit: 5 %}
+      <li>
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d.%m.%Y" }}</time>
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="ag" aria-hidden="true" style="--x: 70%; --y: 20%"><svg class="cizgi" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="0,50 70,20 100,70"></polyline></svg><span class="dugum"></span></div>
+</section>
+{% endif %}
+
+<section class="bolum zemin-leylak iletisim" id="iletisim" aria-labelledby="iletisim-baslik">
+  <div class="wrap iletisim-izgara">
+    <h2 class="manset" id="iletisim-baslik">Tanışalım.</h2>
+    <p class="one-cikan">Sorun, fikrin ya da önerin mi var?<br>Bize yaz.</p>
+    <a class="serit" href="mailto:{{ site.email }}">{{ site.email }}</a>
+    {% include sosyal.html %}
+    <div class="gorsel iletisim-gorsel">
+      <!-- Ağ çizgisi sol kenardan girer, malanın alt ucunda biter. -->
+      <svg class="cizgi" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="-900,128 -30,101 37.6,81.5"></polyline></svg>
+      <span class="dugum" aria-hidden="true" style="--x: -30%; --y: 101%"></span>
+      <img src="{{ '/assets/mala-sol.webp' | relative_url }}" alt="" width="1039" height="1000" loading="lazy">
+    </div>
+  </div>
+</section>
+
+</main>

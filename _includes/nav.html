@@ -1,0 +1,7 @@
+<nav class="wrap nav" aria-label="Site bağlantıları">
+  {% unless page.url == "/" %}<a class="nav-ana" href="{{ '/' | relative_url }}">DIG-ARK</a>{% endunless %}
+  <a href="{{ '/' | relative_url }}#dijital-arkeoloji">Dijital arkeoloji</a>
+  <a href="{{ '/' | relative_url }}#biz-kimiz">Biz kimiz?</a>
+  {% if site.posts.size > 0 %}<a href="{{ '/' | relative_url }}#duyurular">Duyurular</a>{% endif %}
+  <a href="{{ '/' | relative_url }}#iletisim">İletişim</a>
+</nav>

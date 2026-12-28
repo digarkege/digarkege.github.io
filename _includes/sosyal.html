@@ -1,0 +1,18 @@
+<ul class="sosyal">
+  {% if site.instagram and site.instagram != "" %}
+  <li>
+    <a href="https://www.instagram.com/{{ site.instagram }}/" rel="me">
+      <svg aria-hidden="true" viewBox="0 0 170 170" stroke-width="13"><rect x="10" y="10" width="150" height="150" rx="42"></rect><circle cx="85" cy="85" r="35"></circle><circle cx="127" cy="43" r="10" fill="currentColor" stroke="none"></circle></svg>
+      <span>Bizi takip et!<br>@{{ site.instagram }}</span>
+    </a>
+  </li>
+  {% endif %}
+  {% if site.tiktok and site.tiktok != "" %}
+  <li>
+    <a href="https://www.tiktok.com/@{{ site.tiktok }}" rel="me">
+      <svg aria-hidden="true" viewBox="0 0 170 170" stroke-width="13"><path d="M92 14V112A32 32 0 1 1 60 80"></path><path d="M92 14C92 40 110 58 138 58"></path></svg>
+      <span>TikTok’ta da varız<br>@{{ site.tiktok }}</span>
+    </a>
+  </li>
+  {% endif %}
+</ul>

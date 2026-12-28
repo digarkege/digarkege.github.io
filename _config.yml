@@ -1,0 +1,32 @@
+# DIG-ARK sitesinin ayarları. Değişiklikten sonra GitHub siteyi kendisi yeniden kurar.
+
+title: DIG-ARK
+tagline: Dijital Arkeoloji Çalışma Grubu
+description: >-
+  Dijital Arkeoloji Çalışma Grubu, Ege Üniversitesi.
+  Arkeolojide dijitalleşmenin nasıl olacağı üzerine düşünüyoruz.
+url: https://digarkege.github.io
+baseurl: ""
+lang: tr
+timezone: Europe/Istanbul
+
+# İletişim ve sosyal hesaplar. Hesap adlarını @ olmadan yaz.
+# Boş bırakılan hesap sitede görünmez.
+email: digarkege@gmail.com
+instagram: digarkege
+tiktok: ""
+
+# Duyurular _posts klasöründeki dosyalardan oluşur.
+permalink: /duyurular/:year/:month/:title/
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: yazi
+
+# Siteye girmeyen dosyalar. marka klasöründeki logolar ve yazı tipleri sitede kullanılıyor.
+exclude:
+  - README.md
+  - marka/README.md
+  - marka/tokens.json

@@ -1,0 +1,18 @@
+---
+layout: default
+---
+<header class="yazi-ust zemin-leylak">
+  {% include nav.html %}
+  <div class="wrap">
+    <p class="giris"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d.%m.%Y" }}</time></p>
+    <h1 class="baslik">{{ page.title }}</h1>
+  </div>
+  <div class="ag" aria-hidden="true" style="--x: 30%; --y: 80%"><svg class="cizgi" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="0,40 30,80 100,55"></polyline></svg><span class="dugum"></span></div>
+</header>
+
+<main class="zemin-beyaz">
+  <article class="wrap yazi">
+    {{ content }}
+  </article>
+  <p class="wrap yazi-geri"><a href="{{ '/' | relative_url }}#duyurular">Tüm duyurular</a></p>
+</main>

@@ -17,7 +17,7 @@ instagram: digarkege
 tiktok: digarkege
 
 # E-posta kaydı (Brevo). brevo_form_action, Brevo'daki kayıt formunun adresi.
-# brevo_recaptcha_sitekey, o formdaki "Ben robot değilim" kutusunun site anahtarı
+# brevo_recaptcha_sitekey, o formdaki robot doğrulamasının (reCAPTCHA v3) site anahtarı
 # (formun kodunda data-sitekey="..." olarak geçer; gizli değildir).
 # Adres boşken sitede form yerine e-posta bağlantısı görünür.
 brevo_form_action: "https://1f35a455.sibforms.com/v2/serve/MUIFAAY34VOwLCe49cn9p53P4NguUh1LyzmvoF3Ze9HUkuLHnyQjJFM6Cle0mfK4GKsNCguc6IgRPkxzPIeoojU7jaQACdIEVVcdWzzYoLR5Jh1DHxLn69SddRzB6bNcrNUIYyxBBgAMY-BYehAB4mcUTGogO0Sg3HtEJFWf5gbkE7Fsr6h-Wr5DbZVWKZEnOAfsNgJRTR4WUTTlPA=="

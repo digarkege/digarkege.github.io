@@ -1,18 +1,18 @@
 /* E-posta kaydı: formu Brevo'ya sayfadan ayrılmadan gönderir.
-   "Ben robot değilim" kutusu, e-posta alanına ilk dokunulduğunda yüklenir. */
+   Robot doğrulaması görünmez (reCAPTCHA v3); e-posta alanına ilk dokunulduğunda yüklenir. */
 (function () {
   var forms = document.querySelectorAll('form.abone[data-sitekey]');
   if (!forms.length) return;
 
   var apiLoading = null;
-  function loadCaptcha() {
+  function loadCaptcha(sitekey) {
     if (!apiLoading) {
       apiLoading = new Promise(function (resolve, reject) {
-        window.digarkCaptchaReady = resolve;
         var s = document.createElement('script');
-        s.src = 'https://www.google.com/recaptcha/api.js?onload=digarkCaptchaReady&render=explicit&hl=tr';
+        s.src = 'https://www.google.com/recaptcha/api.js?render=' + encodeURIComponent(sitekey);
         s.async = true;
-        s.onerror = reject;
+        s.onload = function () { window.grecaptcha.ready(resolve); };
+        s.onerror = function () { apiLoading = null; reject(new Error('captcha')); };
         document.head.appendChild(s);
       });
     }
@@ -27,55 +27,35 @@
   }
 
   forms.forEach(function (form) {
-    var box = form.querySelector('.abone-captcha');
+    var sitekey = form.dataset.sitekey;
     var button = form.querySelector('button[type="submit"]');
-    var widget = null;
-
-    function showCaptcha() {
-      if (widget !== null) return Promise.resolve();
-      return loadCaptcha().then(function () {
-        if (widget !== null) return;
-        box.hidden = false;
-        widget = window.grecaptcha.render(box, {
-          sitekey: form.dataset.sitekey,
-          callback: function () { say(form, ''); }
-        });
-      });
-    }
 
     form.addEventListener('focusin', function () {
-      showCaptcha().catch(function () {});
+      loadCaptcha(sitekey).catch(function () {});
     });
 
     form.addEventListener('submit', function (event) {
       event.preventDefault();
-      if (widget === null || !window.grecaptcha.getResponse(widget)) {
-        showCaptcha().then(function () {
-          say(form, '“Ben robot değilim” kutusunu işaretle, sonra yeniden gönder.', true);
-        }).catch(function () {
-          say(form, 'Doğrulama yüklenemedi. Bize e-postayla yazabilirsin: ' + form.dataset.email, true);
-        });
-        return;
-      }
-
       button.disabled = true;
       say(form, 'Gönderiliyor…');
 
-      fetch(form.action + '?isAjax=1', { method: 'POST', body: new FormData(form) })
+      loadCaptcha(sitekey)
+        .then(function () { return window.grecaptcha.execute(sitekey, { action: 'submit' }); })
+        .then(function (token) {
+          var data = new FormData(form);
+          data.set('g-recaptcha-response', token);
+          return fetch(form.action + '?isAjax=1', { method: 'POST', body: data });
+        })
         .then(function (response) { return response.json(); })
         .then(function (result) {
-          if (result && result.success) {
-            if (result.redirect) { window.location.assign(result.redirect); return; }
-            form.querySelectorAll('label, .abone-satir, .abone-captcha, .abone-not').forEach(function (el) { el.hidden = true; });
-            say(form, 'Kaydını aldık. Teşekkürler!');
-            return;
-          }
-          throw new Error('rejected');
+          if (!result || !result.success) throw new Error('rejected');
+          if (result.redirect) { window.location.assign(result.redirect); return; }
+          form.querySelectorAll('label, .abone-satir, .abone-not').forEach(function (el) { el.hidden = true; });
+          say(form, 'Kaydını aldık. Teşekkürler!');
         })
         .catch(function () {
           button.disabled = false;
-          window.grecaptcha.reset(widget);
-          say(form, 'Kaydedemedik. Adresini kontrol edip yeniden dene.', true);
+          say(form, 'Kaydedemedik. Adresini kontrol edip yeniden dene ya da bize yaz: ' + form.dataset.email, true);
         });
     });
   });

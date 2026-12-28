@@ -22,7 +22,7 @@ Duyurular ana sayfadaki "Neler oluyor?" bölümünde listelenir. Ana sayfa en ye
 
 ## E-posta kaydı (Brevo)
 
-Sitedeki "Haberdar ol" alanı Brevo'daki kayıt formuna bağlı. Formun adresi ve "Ben robot değilim" kutusunun site anahtarı `_config.yml` dosyasındaki `brevo_form_action` ve `brevo_recaptcha_sitekey` satırlarında. Brevo'da yeni bir form hazırlarsan bu iki satırı yeni formun kodundaki `action="..."` ve `data-sitekey="..."` değerleriyle değiştir.
+Sitedeki "Haberdar ol" alanı Brevo'daki kayıt formuna bağlı. Formun adresi ve robot doğrulamasının (reCAPTCHA v3) site anahtarı `_config.yml` dosyasındaki `brevo_form_action` ve `brevo_recaptcha_sitekey` satırlarında. Brevo'da yeni bir form hazırlarsan bu iki satırı yeni formun kodundaki `action="..."` ve `data-sitekey="..."` değerleriyle değiştir.
 
 `brevo_form_action` boşken sitede form yerine e-posta bağlantısı görünür.
 

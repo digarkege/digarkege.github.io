@@ -1,18 +1,20 @@
 {% comment %}
-  E-posta kaydı. Brevo formunun adresi _config.yml dosyasındaki brevo_form_action satırında.
+  E-posta kaydı. Brevo formunun adresi ve reCAPTCHA anahtarı _config.yml dosyasında. Gönderimi assets/abone.js yapar.
   Adres boşsa form yerine e-posta bağlantısı görünür.
 {% endcomment %}
 {% if site.brevo_form_action and site.brevo_form_action != "" %}
-<form class="abone" method="post" action="{{ site.brevo_form_action }}">
+<form class="abone" method="post" action="{{ site.brevo_form_action }}"{% if site.brevo_recaptcha_sitekey and site.brevo_recaptcha_sitekey != "" %} data-sitekey="{{ site.brevo_recaptcha_sitekey }}"{% endif %} data-email="{{ site.email }}">
   <label for="eposta-{{ include.id }}">E-posta adresin</label>
   <div class="abone-satir">
     <input type="email" id="eposta-{{ include.id }}" name="EMAIL" autocomplete="email" placeholder="ad@ornek.com" required>
     <button class="dugme" type="submit">Haberdar ol</button>
   </div>
   <input class="abone-tuzak" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <input type="hidden" name="locale" value="tr">
-  <input type="hidden" name="html_type" value="simple">
+  <input type="hidden" name="locale" value="en">
+  <div class="abone-captcha" hidden></div>
+  <p class="abone-durum" role="status" hidden></p>
   <p class="abone-not">Adresini yalnızca <span class="bitisik">DIG-ARK</span> duyuruları için kullanırız. İstediğin zaman listeden çıkabilirsin.</p>
+  <noscript><p class="abone-not">Kayıt formu JavaScript ile çalışır. Açamıyorsan bize yaz: <a href="mailto:{{ site.email }}">{{ site.email }}</a></p></noscript>
 </form>
 {% else %}
 <div class="abone">

@@ -1,0 +1,22 @@
+{% comment %}
+  E-posta kaydı. Brevo formunun adresi _config.yml dosyasındaki brevo_form_action satırında.
+  Adres boşsa form yerine e-posta bağlantısı görünür.
+{% endcomment %}
+{% if site.brevo_form_action and site.brevo_form_action != "" %}
+<form class="abone" method="post" action="{{ site.brevo_form_action }}">
+  <label for="eposta-{{ include.id }}">E-posta adresin</label>
+  <div class="abone-satir">
+    <input type="email" id="eposta-{{ include.id }}" name="EMAIL" autocomplete="email" placeholder="ad@ornek.com" required>
+    <button class="dugme" type="submit">Haberdar ol</button>
+  </div>
+  <input class="abone-tuzak" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <input type="hidden" name="locale" value="tr">
+  <input type="hidden" name="html_type" value="simple">
+  <p class="abone-not">Adresini yalnızca <span class="bitisik">DIG-ARK</span> duyuruları için kullanırız. İstediğin zaman listeden çıkabilirsin.</p>
+</form>
+{% else %}
+<div class="abone">
+  <a class="dugme dugme-buyuk" href="mailto:{{ site.email }}?subject=Haberdar%20ol">E-postayla haberdar ol</a>
+  <p class="abone-not">Bize kısa bir <span class="bitisik">e-posta</span> at, seni duyuru listesine ekleyelim. Adresini yalnızca <span class="bitisik">DIG-ARK</span> duyuruları için kullanırız.</p>
+</div>
+{% endif %}

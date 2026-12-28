@@ -14,11 +14,22 @@ title: İlk buluşma
 Duyurunun metni buraya. Markdown ile yaz.
 ```
 
-İlk duyuruyla birlikte ana sayfada "Duyurular" bölümü ve menüde bağlantısı kendiliğinden görünür. Ana sayfa en yeni beş duyuruyu listeler.
+Duyurular ana sayfadaki "Neler oluyor?" bölümünde listelenir. Ana sayfa en yeni beş duyuruyu gösterir.
 
 ## Sosyal hesaplar ve e-posta
 
 `_config.yml` dosyasındaki `email`, `instagram` ve `tiktok` satırlarını değiştir. Hesap adını @ olmadan yaz. Boş bırakılan hesap sitede görünmez.
+
+## E-posta kaydı (Brevo)
+
+Sitedeki "Haberdar ol" alanı Brevo'daki kayıt formuna bağlanır.
+
+1. Brevo'da bir kayıt formu hazırla ve kişilerin ekleneceği listeyi seç.
+2. Formun paylaşım adımında "Simple HTML" kodunu aç. İçindeki `action="..."` adresini kopyala.
+3. Adresi `_config.yml` dosyasındaki `brevo_form_action` satırına yapıştır.
+4. Formun ayarlarında kayıttan sonra gidilecek sayfa olarak `https://digarkege.github.io/tesekkurler/` adresini ver.
+
+`brevo_form_action` boşken sitede form yerine e-posta bağlantısı görünür.
 
 ## Dosyalar
 
@@ -27,7 +38,8 @@ Duyurunun metni buraya. Markdown ile yaz.
 | `index.html` | Ana sayfanın bölümleri |
 | `_layouts/default.html` | Bütün sayfaların ortak üst ve alt kısmı |
 | `_layouts/yazi.html` | Duyuru sayfası |
-| `_includes/` | Menü ve sosyal bağlantılar |
+| `_includes/` | Üst şerit ve e-posta kaydı |
+| `tesekkurler.html` | E-posta kaydından sonra görünen sayfa |
 | `assets/site.css` | Bütün stiller |
 | `marka/` | Marka rehberi, logolar, yazı tipleri |
 

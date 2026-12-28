@@ -2,15 +2,16 @@
 layout: default
 ---
 
-<header class="hero zemin-leylak">
-  {% include nav.html %}
-  <div class="wrap hero-izgara">
-    <div class="hero-yazi">
-      <p class="giris">Merhaba, biz</p>
-      <h1 class="marka">DIG-ARK</h1>
-      <p class="acik-ad">Dijital Arkeoloji Çalışma Grubu<br>Ege Üniversitesi</p>
+<header class="kapak zemin-leylak">
+  {% include ust.html %}
+  <div class="wrap kapak-izgara">
+    <div class="kapak-yazi">
+      <p class="ust-yazi">Ege Üniversitesi</p>
+      <h1 class="manset">Dijital arkeoloji çalışma grubu</h1>
+      <p class="giris">Arkeolojide dijitalleşmenin nasıl olacağı üzerine düşünüyoruz. Toplantıları ve duyuruları <span class="bitisik">e-postayla</span> haber verelim.</p>
+      {% include abone.html id="kapak" %}
     </div>
-    <div class="gorsel hero-gorsel">
+    <div class="gorsel kapak-gorsel">
       <!-- Ağ çizgisi malanın alt ucundan çıkar, sağ kenardan ayrılır. -->
       <svg class="cizgi" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="65.7,80.9 88,101 900,84"></polyline></svg>
       <span class="dugum" aria-hidden="true" style="--x: 88%; --y: 101%"></span>
@@ -21,28 +22,34 @@ layout: default
 
 <main>
 
-<section class="bolum zemin-lacivert" id="kurulus" aria-labelledby="kurulus-baslik">
-  <div class="wrap iki-sutun alta-yasli">
-    <div>
-      <h2 class="ust-yazi" id="kurulus-baslik">Kurulduk</h2>
-      <p class="rakam"><time datetime="2026-12-09">09.12<br>2026</time></p>
+<section class="bolum zemin-beyaz" id="dijital-arkeoloji" aria-labelledby="dijital-baslik">
+  <div class="wrap">
+    <div class="bolum-giris">
+      <h2 class="baslik" id="dijital-baslik">Dijital arkeoloji nedir?</h2>
+      <p class="giris">Arkeolojinin sorularına dijital araçlarla bakmak. Veriyi toplarken, incelerken ve paylaşırken.</p>
     </div>
-    <div class="yigin">
-      <p class="one-cikan">Ege Üniversitesi’nde yeni bir dijital arkeoloji çalışma grubuyuz.</p>
-      <p class="govde ikincil">Arkeolojide dijitalleşmenin nasıl olacağı üzerine düşünüyoruz.</p>
-    </div>
-  </div>
-  <div class="ag" aria-hidden="true" style="--x: 50%; --y: 15%"><svg class="cizgi" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="0,60 50,15 100,45"></polyline></svg><span class="dugum"></span></div>
-</section>
-
-<section class="bolum zemin-buz" id="dijital-arkeoloji" aria-labelledby="dijital-baslik">
-  <div class="wrap iki-sutun">
-    <div class="yigin">
-      <h2 class="baslik" id="dijital-baslik">Dijital arkeoloji</h2>
-      <p class="govde">3B modelleme, coğrafi bilgi sistemleri (CBS) ve veri tabanları uzun süredir kullanılıyor.</p>
-    </div>
+    <ul class="konular">
+      <li class="konu">
+        <svg aria-hidden="true" viewBox="0 0 84 84"><path d="M42 8 74 24V60L42 76 10 60V24Z"></path><path d="M10 24 42 40 74 24M42 40V76"></path></svg>
+        <h3 class="kucuk-baslik">3B modelleme</h3>
+        <p>Buluntuları, yapıları ve kazı alanlarını üç boyutlu belgelemek.</p>
+      </li>
+      <li class="konu">
+        <svg aria-hidden="true" viewBox="0 0 84 84"><path d="M8 18 30 10 54 18 76 10V66L54 74 30 66 8 74Z"></path><path d="M30 10V66M54 18V74"></path></svg>
+        <h3 class="kucuk-baslik">Coğrafi bilgi sistemleri</h3>
+        <p>Kısaca CBS. Buluntuları ve yerleşimleri harita üzerinde bir arada incelemek.</p>
+      </li>
+      <li class="konu">
+        <svg aria-hidden="true" viewBox="0 0 84 84"><rect x="8" y="12" width="68" height="60"></rect><path d="M8 30H76M8 51H76M32 30V72"></path></svg>
+        <h3 class="kucuk-baslik">Veri tabanları</h3>
+        <p>Kazı kayıtlarını düzenli, aranabilir ve paylaşılabilir tutmak.</p>
+      </li>
+    </ul>
     <div class="kutu">
-      <h3 class="kutu-basligi">Yapay zekâ</h3>
+      <div class="kutu-giris">
+        <h3 class="baslik">Yapay zekâ</h3>
+        <p>Bu araçlar uzun süredir kullanılıyor. Şimdi yanlarına yapay zekâ ekleniyor.</p>
+      </div>
       <ul class="kutu-liste">
         <li>
           <svg aria-hidden="true" viewBox="0 0 84 84"><path d="M6 24V6H24M60 6H78V24M78 60V78H60M24 78H6V60"></path><path d="M42 20 62 34 54 60 30 60 22 34Z"></path></svg>
@@ -59,14 +66,40 @@ layout: default
       </ul>
     </div>
   </div>
-  <div class="ag" aria-hidden="true" style="--x: 25%; --y: 85%"><svg class="cizgi" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="0,45 25,85 100,60"></polyline></svg><span class="dugum"></span></div>
 </section>
 
-<section class="bolum zemin-lacivert" id="biz-kimiz" aria-labelledby="biz-baslik">
+<section class="bolum zemin-buz" id="neler-oluyor" aria-labelledby="neler-baslik">
+  <div class="wrap iki-sutun">
+    <div class="yigin">
+      <h2 class="baslik" id="neler-baslik">Neler oluyor?</h2>
+      <p class="giris">Yeni bir grubuz ve düzenli olarak toplanıyoruz.</p>
+      <p>Toplantıları ve duyuruları burada paylaşıyoruz.</p>
+    </div>
+    {% if site.posts.size > 0 %}
+    <ul class="duyuru-liste">
+      {% for post in site.posts limit: 5 %}
+      <li>
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d.%m.%Y" }}</time>
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <div class="bos-kutu">
+      <p class="kucuk-baslik">Henüz duyuru yok.</p>
+      <p>İlk duyuru çıktığında <span class="bitisik">e-postayla</span> haber verelim.</p>
+      <p><a class="dugme" href="#haberdar-ol">Haberdar ol</a></p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="bolum zemin-lacivert agli" id="biz-kimiz" aria-labelledby="biz-baslik">
   <div class="wrap iki-sutun ortali">
     <div class="yigin">
-      <h2 class="manset" id="biz-baslik">Biz kimiz?</h2>
-      <p class="one-cikan ikincil">Ege Üniversitesi’nden öğrenciler ve araştırmacılarız.</p>
+      <h2 class="baslik" id="biz-baslik">Biz kimiz?</h2>
+      <p class="giris">Ege Üniversitesi’nden öğrenciler ve araştırmacılarız. Lisanstan doktora sonrasına, bir aradayız.</p>
+      <p class="ikincil">DIG-ARK, <time datetime="2026-12-09">9 Aralık 2026</time>’da kuruldu.</p>
     </div>
     <div class="daire-agi">
       <svg aria-hidden="true" viewBox="0 0 810 675"><path d="M155 155H655V520H155ZM155 155 655 520M655 155 155 520"></path></svg>
@@ -81,36 +114,42 @@ layout: default
   <div class="ag" aria-hidden="true" style="--x: 55%; --y: 88%"><svg class="cizgi" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="0,60 55,88 100,50"></polyline></svg><span class="dugum"></span></div>
 </section>
 
-{% if site.posts.size > 0 %}
-<section class="bolum zemin-beyaz" id="duyurular" aria-labelledby="duyurular-baslik">
-  <div class="wrap">
-    <h2 class="manset" id="duyurular-baslik">Duyurular</h2>
-    <ul class="duyuru-liste">
-      {% for post in site.posts limit: 5 %}
-      <li>
-        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d.%m.%Y" }}</time>
-        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-      </li>
-      {% endfor %}
-    </ul>
-  </div>
-  <div class="ag" aria-hidden="true" style="--x: 70%; --y: 20%"><svg class="cizgi" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="0,50 70,20 100,70"></polyline></svg><span class="dugum"></span></div>
-</section>
-{% endif %}
-
-<section class="bolum zemin-leylak iletisim" id="iletisim" aria-labelledby="iletisim-baslik">
-  <div class="wrap iletisim-izgara">
-    <h2 class="manset" id="iletisim-baslik">Tanışalım.</h2>
-    <p class="one-cikan">Sorun, fikrin ya da önerin mi var?<br>Bize yaz.</p>
-    <a class="serit" href="mailto:{{ site.email }}">{{ site.email }}</a>
-    {% include sosyal.html %}
-    <div class="gorsel iletisim-gorsel">
-      <!-- Ağ çizgisi sol kenardan girer, malanın alt ucunda biter. -->
-      <svg class="cizgi" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="-900,128 -30,101 37.6,81.5"></polyline></svg>
-      <span class="dugum" aria-hidden="true" style="--x: -30%; --y: 101%"></span>
-      <img src="{{ '/assets/mala-sol.webp' | relative_url }}" alt="" width="1039" height="1000" loading="lazy">
+<section class="bolum zemin-leylak agli" id="haberdar-ol" aria-labelledby="haberdar-baslik">
+  <div class="wrap iki-sutun">
+    <div class="yigin">
+      <h2 class="manset" id="haberdar-baslik">Haberdar ol</h2>
+      <p class="giris">Toplantıları ve duyuruları <span class="bitisik">e-postayla</span> gönderelim.</p>
+      {% include abone.html id="kapanis" %}
+    </div>
+    <div class="ulas">
+      <h3 class="kucuk-baslik">Sorun, fikrin ya da önerin mi var?</h3>
+      <ul class="ulas-liste">
+        <li>
+          <a href="mailto:{{ site.email }}">
+            <svg aria-hidden="true" viewBox="0 0 84 84"><rect x="8" y="16" width="68" height="52"></rect><path d="M8 18 42 46 76 18"></path></svg>
+            <span>Bize yaz<br><b>{{ site.email }}</b></span>
+          </a>
+        </li>
+        {% if site.instagram and site.instagram != "" %}
+        <li>
+          <a href="https://www.instagram.com/{{ site.instagram }}/" rel="me">
+            <svg aria-hidden="true" viewBox="0 0 170 170" stroke-width="9"><rect x="10" y="10" width="150" height="150" rx="42"></rect><circle cx="85" cy="85" r="35"></circle><circle cx="127" cy="43" r="8" fill="currentColor" stroke="none"></circle></svg>
+            <span>Instagram<br><b>@{{ site.instagram }}</b></span>
+          </a>
+        </li>
+        {% endif %}
+        {% if site.tiktok and site.tiktok != "" %}
+        <li>
+          <a href="https://www.tiktok.com/@{{ site.tiktok }}" rel="me">
+            <svg aria-hidden="true" viewBox="0 0 170 170" stroke-width="9"><path d="M92 14V112A32 32 0 1 1 60 80"></path><path d="M92 14C92 40 110 58 138 58"></path></svg>
+            <span>TikTok<br><b>@{{ site.tiktok }}</b></span>
+          </a>
+        </li>
+        {% endif %}
+      </ul>
     </div>
   </div>
+  <div class="ag" aria-hidden="true" style="--x: 30%; --y: 80%"><svg class="cizgi" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="0,50 30,80 100,35"></polyline></svg><span class="dugum"></span></div>
 </section>
 
 </main>

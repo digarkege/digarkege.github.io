@@ -16,6 +16,11 @@ email: digarkege@gmail.com
 instagram: digarkege
 tiktok: digarkege
 
+# E-posta kaydı (Brevo). Brevo'da hazırladığın kayıt formunun "Simple HTML"
+# kodundaki action="..." adresini buraya yapıştır. Boşken sitede form yerine
+# e-posta bağlantısı görünür.
+brevo_form_action: ""
+
 # Duyurular _posts klasöründeki dosyalardan oluşur.
 permalink: /duyurular/:year/:month/:title/
 defaults:

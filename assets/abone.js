@@ -51,7 +51,7 @@
           if (!result || !result.success) throw new Error('rejected');
           if (result.redirect) { window.location.assign(result.redirect); return; }
           form.querySelectorAll('label, .abone-satir, .abone-not').forEach(function (el) { el.hidden = true; });
-          say(form, 'Kaydını aldık. Teşekkürler!');
+          say(form, 'Neredeyse tamam. Sana bir onay e-postası gönderdik. İçindeki bağlantıya tıklayınca kaydın tamamlanır. Gelmediyse spam klasörüne bak.');
         })
         .catch(function () {
           button.disabled = false;

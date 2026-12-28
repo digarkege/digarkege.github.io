@@ -297,6 +297,6 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 /* Tireli sözcükler satır sonunda bölünmesin. */
 .bitisik { white-space: nowrap; }
 @media (max-width: 30rem) { .abone-satir .dugme { flex: 1 1 100%; } }
-.abone-durum { margin-top: 0.75rem; font-weight: 700; }
+.abone-durum { margin-top: 0.75rem; padding: 0.875rem 1rem; background: var(--beyaz); font-weight: 700; line-height: 1.4; }
 .abone-durum.abone-hata { padding: 0.625rem 0.875rem; background: var(--lacivert); color: var(--beyaz); }
 [hidden] { display: none !important; }

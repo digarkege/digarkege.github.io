@@ -14,7 +14,7 @@ timezone: Europe/Istanbul
 # Boş bırakılan hesap sitede görünmez.
 email: digarkege@gmail.com
 instagram: digarkege
-tiktok: ""
+tiktok: digarkege
 
 # Duyurular _posts klasöründeki dosyalardan oluşur.
 permalink: /duyurular/:year/:month/:title/

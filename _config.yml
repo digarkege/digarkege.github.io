@@ -37,4 +37,3 @@ exclude:
   - README.md
   - marka/README.md
   - marka/tokens.json
-  - eposta

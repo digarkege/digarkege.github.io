@@ -36,7 +36,6 @@ Sitedeki "Haberdar ol" alanı Brevo'daki kayıt formuna bağlı. Formun adresi v
 | `_includes/` | Üst şerit ve e-posta kaydı |
 | `tesekkurler.html` | E-posta kaydından sonra görünen sayfa |
 | `assets/site.css` | Bütün stiller |
-| `eposta/onay.html` | Brevo'nun gönderdiği onay e-postasının şablonu. Değiştirirsen Brevo'daki şablona yeniden yapıştır |
 | `marka/` | Marka rehberi, logolar, yazı tipleri |
 
 Tasarımda [marka rehberine](marka/README.md) uy.

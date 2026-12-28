@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}">
 <link rel="preload" href="{{ '/marka/yazi-tipleri/SpaceMono-Bold.ttf' | relative_url }}" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="{{ '/marka/yazi-tipleri/SpaceGrotesk.ttf' | relative_url }}" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body>
 
@@ -37,7 +37,7 @@
   </div>
 </footer>
 
-{% if site.brevo_form_action and site.brevo_form_action != "" %}<script src="{{ '/assets/abone.js' | relative_url }}" defer></script>{% endif %}
+{% if site.brevo_form_action and site.brevo_form_action != "" %}<script src="{{ '/assets/abone.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
 
 </body>
 </html>

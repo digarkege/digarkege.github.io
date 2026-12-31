@@ -11,7 +11,7 @@ layout: default
       <p class="giris">Arkeolojide dijitalleşmenin nasıl olacağı üzerine düşünüyoruz. Toplantıları ve duyuruları <span class="bitisik">e-postayla</span> haber verelim.</p>
       {% include abone.html id="kapak" %}
     </div>
-    <div class="gorsel kapak-gorsel">
+    <div class="gorsel kapak-gorsel" data-canli="surekli">
       <!-- Ağ çizgisi malanın alt ucundan çıkar, sağ kenardan ayrılır. -->
       <svg class="cizgi" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="65.7,80.9 88,101 900,84"></polyline></svg>
       <span class="dugum" aria-hidden="true" style="--x: 88%; --y: 101%"></span>
@@ -24,28 +24,28 @@ layout: default
 
 <section class="bolum zemin-beyaz" id="dijital-arkeoloji" aria-labelledby="dijital-baslik">
   <div class="wrap">
-    <div class="bolum-giris">
+    <div class="bolum-giris" data-canli>
       <h2 class="baslik" id="dijital-baslik">Dijital arkeoloji nedir?</h2>
       <p class="giris">Arkeolojinin sorularına dijital araçlarla bakmak. Veriyi toplarken, incelerken ve paylaşırken.</p>
     </div>
     <ul class="konular">
-      <li class="konu">
+      <li class="konu" data-canli>
         <svg aria-hidden="true" viewBox="0 0 84 84"><path d="M42 8 74 24V60L42 76 10 60V24Z"></path><path d="M10 24 42 40 74 24M42 40V76"></path></svg>
         <h3 class="kucuk-baslik">3B modelleme</h3>
         <p>Buluntuları, yapıları ve kazı alanlarını üç boyutlu belgelemek.</p>
       </li>
-      <li class="konu">
+      <li class="konu" data-canli>
         <svg aria-hidden="true" viewBox="0 0 84 84"><path d="M8 18 30 10 54 18 76 10V66L54 74 30 66 8 74Z"></path><path d="M30 10V66M54 18V74"></path></svg>
         <h3 class="kucuk-baslik">Coğrafi bilgi sistemleri</h3>
         <p>Kısaca CBS. Buluntuları ve yerleşimleri harita üzerinde bir arada incelemek.</p>
       </li>
-      <li class="konu">
+      <li class="konu" data-canli>
         <svg aria-hidden="true" viewBox="0 0 84 84"><rect x="8" y="12" width="68" height="60"></rect><path d="M8 30H76M8 51H76M32 30V72"></path></svg>
         <h3 class="kucuk-baslik">Veri tabanları</h3>
         <p>Kazı kayıtlarını düzenli, aranabilir ve paylaşılabilir tutmak.</p>
       </li>
     </ul>
-    <div class="kutu">
+    <div class="kutu" data-canli>
       <div class="kutu-giris">
         <h3 class="baslik">Yapay zekâ</h3>
         <p>Bu araçlar uzun süredir kullanılıyor. Şimdi yanlarına yapay zekâ ekleniyor.</p>
@@ -70,13 +70,13 @@ layout: default
 
 <section class="bolum zemin-buz" id="neler-oluyor" aria-labelledby="neler-baslik">
   <div class="wrap iki-sutun">
-    <div class="yigin">
+    <div class="yigin" data-canli>
       <h2 class="baslik" id="neler-baslik">Neler oluyor?</h2>
       <p class="giris">Yeni bir grubuz ve düzenli olarak toplanıyoruz.</p>
       <p>Toplantıları ve duyuruları burada paylaşıyoruz.</p>
     </div>
     {% if site.posts.size > 0 %}
-    <ul class="duyuru-liste">
+    <ul class="duyuru-liste" data-canli>
       {% for post in site.posts limit: 5 %}
       <li>
         <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d.%m.%Y" }}</time>
@@ -85,7 +85,7 @@ layout: default
       {% endfor %}
     </ul>
     {% else %}
-    <div class="bos-kutu">
+    <div class="bos-kutu" data-canli>
       <p class="kucuk-baslik">Henüz duyuru yok.</p>
       <p>İlk duyuru çıktığında <span class="bitisik">e-postayla</span> haber verelim.</p>
       <p><a class="dugme" href="#haberdar-ol">Haberdar ol</a></p>
@@ -96,12 +96,12 @@ layout: default
 
 <section class="bolum zemin-lacivert agli" id="biz-kimiz" aria-labelledby="biz-baslik">
   <div class="wrap iki-sutun ortali">
-    <div class="yigin">
+    <div class="yigin" data-canli>
       <h2 class="baslik" id="biz-baslik">Biz kimiz?</h2>
       <p class="giris">Ege Üniversitesi’nden öğrenciler ve araştırmacılarız. Lisanstan doktora sonrasına, bir aradayız.</p>
       <p class="ikincil">DIG-ARK, <time datetime="2026-12-09">9 Aralık 2026</time>’da kuruldu.</p>
     </div>
-    <div class="daire-agi">
+    <div class="daire-agi" data-canli>
       <svg aria-hidden="true" viewBox="0 0 810 675"><path d="M155 155H655V520H155ZM155 155 655 520M655 155 155 520"></path></svg>
       <ul>
         <li>Lisans</li>
@@ -111,17 +111,17 @@ layout: default
       </ul>
     </div>
   </div>
-  <div class="ag" aria-hidden="true" style="--x: 55%; --y: 88%"><svg class="cizgi" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="0,60 55,88 100,50"></polyline></svg><span class="dugum"></span></div>
+  <div class="ag" data-canli aria-hidden="true" style="--x: 55%; --y: 88%"><svg class="cizgi" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="0,60 55,88 100,50"></polyline></svg><span class="dugum"></span></div>
 </section>
 
 <section class="bolum zemin-leylak agli" id="haberdar-ol" aria-labelledby="haberdar-baslik">
   <div class="wrap iki-sutun">
-    <div class="yigin">
+    <div class="yigin" data-canli>
       <h2 class="manset" id="haberdar-baslik">Haberdar ol</h2>
       <p class="giris">Toplantıları ve duyuruları <span class="bitisik">e-postayla</span> gönderelim.</p>
       {% include abone.html id="kapanis" %}
     </div>
-    <div class="ulas">
+    <div class="ulas" data-canli>
       <h3 class="kucuk-baslik">Sorun, fikrin ya da önerin mi var?</h3>
       <ul class="ulas-liste">
         <li>
@@ -149,7 +149,7 @@ layout: default
       </ul>
     </div>
   </div>
-  <div class="ag" aria-hidden="true" style="--x: 30%; --y: 80%"><svg class="cizgi" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="0,50 30,80 100,35"></polyline></svg><span class="dugum"></span></div>
+  <div class="ag" data-canli aria-hidden="true" style="--x: 30%; --y: 80%"><svg class="cizgi" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="0,50 30,80 100,35"></polyline></svg><span class="dugum"></span></div>
 </section>
 
 </main>

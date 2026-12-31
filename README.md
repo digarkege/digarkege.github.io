@@ -37,6 +37,7 @@ Sitedeki "Haberdar ol" alanı Brevo'daki kayıt formuna bağlı. Formun adresi v
 | `tesekkurler.html` | E-posta kaydından sonra görünen sayfa |
 | `link.html` | Sosyal medya profillerine konan bağlantı sayfası (`/link/`). Hesapları `_config.yml` dosyasından alır, en yeni duyuruyu kendiliğinden ekler |
 | `assets/site.css` | Bütün stiller |
+| `assets/canli.js` | Kaydırınca başlayan hareketler. `data-canli` taşıyan öğeler ekrana girince canlanır |
 | `marka/` | Marka rehberi, logolar, yazı tipleri |
 
 Tasarımda [marka rehberine](marka/README.md) uy.

@@ -325,3 +325,15 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .baglanti-liste a:hover { background: var(--lacivert); color: var(--beyaz); }
 .baglanti-liste svg { width: 2.25rem; height: 2.25rem; }
 .baglanti-liste b { font-size: 1.1875rem; }
+
+/* Kapaktaki mala dans eder: ağ çizgisinin çıktığı uç sabit kalır, mala onun çevresinde sallanır. */
+.kapak-gorsel img { transform-origin: 65.7% 80.9%; animation: mala-dans 4s ease-in-out infinite; }
+@keyframes mala-dans {
+  0%, 62%, 100% { transform: rotate(0deg); }
+  10% { transform: rotate(-7deg); }
+  22% { transform: rotate(6deg); }
+  34% { transform: rotate(-5deg); }
+  46% { transform: rotate(4deg); }
+  55% { transform: rotate(-2deg); }
+}
+@media (prefers-reduced-motion: reduce) { .kapak-gorsel img { animation: none; } }

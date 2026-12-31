@@ -1,5 +1,5 @@
-/* Kaydırınca başlayan hareketler. data-canli taşıyan bir öğe ekrana girince "gorundu" sınıfını alır;
-   hareketin kendisi site.css dosyasında. data-canli="surekli" olanlar ekrandan çıkınca sınıfı bırakır. */
+/* Kaydırınca başlayan hareketler. data-canli taşıyan bir öğe ekrana girince "gorundu" sınıfını alır,
+   ekrandan çıkınca bırakır; böylece her görünüşte baştan oynar. Hareketin kendisi site.css dosyasında. */
 (function () {
   if (!('IntersectionObserver' in window)) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -16,17 +16,19 @@
 
   document.documentElement.classList.add('canli');
 
-  var io = new IntersectionObserver(function (entries) {
+  // Ekrana girince başlar.
+  var giris = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
-      var surekli = entry.target.getAttribute('data-canli') === 'surekli';
-      if (entry.isIntersecting) {
-        entry.target.classList.add('gorundu');
-        if (!surekli) io.unobserve(entry.target);
-      } else if (surekli) {
-        entry.target.classList.remove('gorundu');
-      }
+      if (entry.isIntersecting) entry.target.classList.add('gorundu');
     });
   }, { rootMargin: '0px 0px -10% 0px', threshold: 0.15 });
 
-  els.forEach(function (el) { io.observe(el); });
+  // Ekrandan tamamen çıkınca sıfırlanır; yeniden görününce baştan oynar.
+  var cikis = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) entry.target.classList.remove('gorundu');
+    });
+  }, { threshold: 0 });
+
+  els.forEach(function (el) { giris.observe(el); cikis.observe(el); });
 })();

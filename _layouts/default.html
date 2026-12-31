@@ -26,6 +26,7 @@
 
 {{ content }}
 
+{% unless page.sade %}
 <footer class="alt zemin-beyaz">
   <div class="wrap alt-izgara">
     <a class="alt-logo" href="{{ '/' | relative_url }}"><img src="{{ '/assets/dig-ark-logo-turkce.webp' | relative_url }}" alt="DIG-ARK, Dijital Arkeoloji Çalışma Grubu, Ege Üniversitesi" width="640" height="640" loading="lazy"></a>
@@ -36,6 +37,7 @@
     </p>
   </div>
 </footer>
+{% endunless %}
 
 {% if site.brevo_form_action and site.brevo_form_action != "" %}<script src="{{ '/assets/abone.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
 

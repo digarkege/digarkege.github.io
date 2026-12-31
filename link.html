@@ -1,0 +1,72 @@
+---
+layout: default
+title: Bağlantılar
+description: DIG-ARK’ın tüm bağlantıları tek sayfada. E-posta kaydı, web sitesi, Instagram ve TikTok.
+permalink: /link/
+noindex: true
+sade: true
+---
+{% comment %}
+  Sosyal medya profillerine konan tek bağlantı sayfası. Hesaplar _config.yml dosyasından gelir.
+  Bir duyuru yayımlandığında en yenisi kendiliğinden listeye eklenir.
+{% endcomment %}
+
+<main class="baglanti bolum zemin-leylak agli">
+  <div class="baglanti-ic">
+    <header class="baglanti-ust">
+      <img src="{{ '/assets/mala.webp' | relative_url }}" alt="" width="1000" height="1039">
+      <div>
+        <h1 class="manset"><span class="bitisik">DIG-ARK</span></h1>
+        <p class="ust-yazi">Ege Üniversitesi dijital arkeoloji çalışma grubu</p>
+      </div>
+    </header>
+
+    <section aria-labelledby="link-haberdar">
+      <h2 class="kucuk-baslik" id="link-haberdar">Toplantıları ve duyuruları <span class="bitisik">e-postayla</span> haber verelim.</h2>
+      {% include abone.html id="link" %}
+    </section>
+
+    <nav aria-label="Bağlantılar">
+      <ul class="baglanti-liste">
+        {% assign son = site.posts.first %}
+        {% if son %}
+        <li>
+          <a href="{{ son.url | relative_url }}">
+            <svg aria-hidden="true" viewBox="0 0 84 84"><path d="M14 6H52L70 24V78H14Z"></path><path d="M26 36H58M26 50H58M26 64H44"></path></svg>
+            <span>Son duyuru<br><b>{{ son.title }}</b></span>
+          </a>
+        </li>
+        {% endif %}
+        <li>
+          <a href="{{ '/' | relative_url }}">
+            <svg aria-hidden="true" viewBox="0 0 84 84"><rect x="8" y="12" width="68" height="60"></rect><path d="M8 30H76"></path></svg>
+            <span>Web sitesi<br><b>Dijital arkeoloji nedir?</b></span>
+          </a>
+        </li>
+        {% if site.instagram and site.instagram != "" %}
+        <li>
+          <a href="https://www.instagram.com/{{ site.instagram }}/" rel="me">
+            <svg aria-hidden="true" viewBox="0 0 170 170" stroke-width="9"><rect x="10" y="10" width="150" height="150" rx="42"></rect><circle cx="85" cy="85" r="35"></circle><circle cx="127" cy="43" r="8" fill="currentColor" stroke="none"></circle></svg>
+            <span>Instagram<br><b>@{{ site.instagram }}</b></span>
+          </a>
+        </li>
+        {% endif %}
+        {% if site.tiktok and site.tiktok != "" %}
+        <li>
+          <a href="https://www.tiktok.com/@{{ site.tiktok }}" rel="me">
+            <svg aria-hidden="true" viewBox="0 0 170 170" stroke-width="9"><path d="M92 14V112A32 32 0 1 1 60 80"></path><path d="M92 14C92 40 110 58 138 58"></path></svg>
+            <span>TikTok<br><b>@{{ site.tiktok }}</b></span>
+          </a>
+        </li>
+        {% endif %}
+        <li>
+          <a href="mailto:{{ site.email }}">
+            <svg aria-hidden="true" viewBox="0 0 84 84"><rect x="8" y="16" width="68" height="52"></rect><path d="M8 18 42 46 76 18"></path></svg>
+            <span>Bize yaz<br><b>{{ site.email }}</b></span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+  <div class="ag" aria-hidden="true" style="--x: 62%; --y: 82%"><svg class="cizgi" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="0,40 62,82 100,48"></polyline></svg><span class="dugum"></span></div>
+</main>
